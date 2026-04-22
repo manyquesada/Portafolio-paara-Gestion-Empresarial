@@ -1,0 +1,133 @@
+---
+// src/pages/admin/index.astro
+// Login page for portfolio admin
+if (Astro.request.method === 'POST') {
+  const formData = await Astro.request.formData();
+  const user = formData.get('username')?.toString();
+  const pass = formData.get('password')?.toString();
+
+  const ADMIN_USER = import.meta.env.ADMIN_USER || 'gustavo';
+  const ADMIN_PASS = import.meta.env.ADMIN_PASS || 'admin2024';
+
+  if (user === ADMIN_USER && pass === ADMIN_PASS) {
+    // Set simple session cookie
+    return new Response(null, {
+      status: 302,
+      headers: {
+        'Set-Cookie': `admin_session=authenticated; HttpOnly; Path=/; Max-Age=86400; SameSite=Strict`,
+        'Location': '/admin/dashboard',
+      },
+    });
+  } else {
+    return new Response(null, {
+      status: 302,
+      headers: { 'Location': '/admin?error=1' },
+    });
+  }
+}
+
+const hasError = Astro.url.searchParams.get('error') === '1';
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — GVS Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #080e1c;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      padding: 2rem;
+      background-image:
+        radial-gradient(ellipse at 30% 50%, rgba(30,58,95,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 20%, rgba(245,158,11,0.04) 0%, transparent 50%);
+    }
+    .card {
+      width: 100%; max-width: 420px;
+      background: #0f1f35;
+      border: 1px solid rgba(30,58,95,0.8);
+      border-radius: 8px;
+      padding: 3rem 2.5rem;
+      position: relative;
+    }
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 2rem; right: 2rem;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+      border-radius: 0 0 4px 4px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: #f59e0b; text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: #64748b;
+      text-align: center; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 2.5rem;
+    }
+    label {
+      display: block; font-size: 0.75rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: #64748b; margin-bottom: 0.4rem;
+    }
+    input {
+      width: 100%; padding: 0.75rem 1rem;
+      background: #162d4a; border: 1px solid rgba(30,58,95,0.9);
+      border-radius: 4px; color: #e2e8f0;
+      font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.2s;
+      margin-bottom: 1.25rem;
+    }
+    input:focus { outline: none; border-color: rgba(245,158,11,0.5); }
+    button {
+      width: 100%; padding: 0.85rem;
+      background: #f59e0b; border: none; border-radius: 4px;
+      color: #080e1c; font-weight: 600; font-size: 0.9rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    button:hover { background: #fcd34d; transform: translateY(-2px); }
+    .error {
+      padding: 0.75rem 1rem; background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.3); border-radius: 4px;
+      font-size: 0.85rem; color: #fca5a5;
+      margin-bottom: 1.5rem; text-align: center;
+    }
+    .back { display: block; text-align: center; margin-top: 1.5rem;
+      font-size: 0.82rem; color: #334155; text-decoration: none;
+      transition: color 0.2s; }
+    .back:hover { color: #f59e0b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">GVS</div>
+    <div class="subtitle">Panel de Administración</div>
+
+    {hasError && (
+      <div class="error">⚠ Credenciales incorrectas. Inténtalo de nuevo.</div>
+    )}
+
+    <form method="POST">
+      <label for="username">Usuario</label>
+      <input type="text" id="username" name="username" placeholder="gustavo" autocomplete="username" required />
+
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+
+      <button type="submit">Ingresar →</button>
+    </form>
+    <a href="/" class="back">← Volver al portafolio</a>
+  </div>
+</body>
+</html>

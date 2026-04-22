@@ -1,0 +1,110 @@
+{
+  "personal": {
+    "name": "Gustavo Ismael Virgen Soto",
+    "title": "Ingeniero en Gestión Empresarial",
+    "subtitle": "Administración · Logística · Compras",
+    "tagline": "Optimizando procesos, construyendo eficiencia.",
+    "phone": "351 306 2219",
+    "email": "gerardojdie@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/gustavo-ismael-virgen-soto",
+    "location": "Zamora, Michoacán",
+    "avatar": "/avatar.jpg"
+  },
+  "about": "Ingeniero en Gestión Empresarial orientado a la administración de compras, logística y control de inventarios. Experiencia práctica en coordinación de cadena de suministro, control documental y análisis de datos operativos. Manejo avanzado de Excel y metodologías de mejora continua (5S, Lean). Perfil proactivo con sólidas habilidades para la toma de decisiones, negociación con proveedores y trabajo en entornos de alto ritmo operativo.",
+  "experience": [
+    {
+      "id": "exp1",
+      "role": "Auxiliar de Compras",
+      "company": "Nueva Operadora Comercial JJ",
+      "period": "Agosto 2025 – Diciembre 2025",
+      "bullets": [
+        "Coordiné traspasos de mercancía entre sucursales, asegurando exactitud en el registro de movimientos de inventario.",
+        "Realicé validación de productos y control documental para garantizar la integridad de la cadena de suministro.",
+        "Implementé estándares de trabajo basados en metodología 5S para reducir inconsistencias en procesos operativos.",
+        "Analicé datos críticos de inventario para apoyar decisiones de compra y prevenir desabasto.",
+        "Reduje tiempos de recepción y validación de mercancía mediante la estandarización de procesos logísticos."
+      ]
+    },
+    {
+      "id": "exp2",
+      "role": "Mesero / Apoyo Operativo y Logístico",
+      "company": "Cafetería Pergamino",
+      "period": "Julio 2024 – Agosto 2024",
+      "bullets": [
+        "Brindé atención al cliente con enfoque en satisfacción y generación de ventas en turno completo.",
+        "Gestioné abastecimiento y almacenamiento de materia prima para garantizar continuidad del servicio.",
+        "Colaboré en equipo para mantener flujo operativo eficiente en horarios de alta demanda."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu1",
+      "degree": "Ingeniero en Gestión Empresarial",
+      "school": "Instituto Tecnológico de Estudios Superiores de Zamora (ITESZ)",
+      "location": "Zamora, Michoacán",
+      "period": "2019 – 2024"
+    },
+    {
+      "id": "edu2",
+      "degree": "Bachillerato: Físico Matemático y Químico Biólogo · Técnico en Contabilidad",
+      "school": "Colegio de Bachilleres de Estudios Medios Superiores de Zamora",
+      "location": "Zamora, Michoacán",
+      "period": ""
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert1",
+      "name": "Certificación Microsoft Excel",
+      "issuer": "Microsoft",
+      "code": "wyXbQ-48x9",
+      "year": "2024"
+    },
+    {
+      "id": "cert2",
+      "name": "Habilidades para el Empleo",
+      "issuer": "Fundación BBVA",
+      "code": "",
+      "year": "2025"
+    },
+    {
+      "id": "cert3",
+      "name": "Networking y Marketing Personal",
+      "issuer": "Fundación BBVA",
+      "code": "",
+      "year": "2024"
+    },
+    {
+      "id": "cert4",
+      "name": "Gestión de Proyectos con Metodologías Ágiles y Enfoque Lean",
+      "issuer": "Fundación BBVA",
+      "code": "",
+      "year": "2023"
+    }
+  ],
+  "skills": {
+    "technical": [
+      "Microsoft Excel (avanzado)",
+      "Análisis de datos y estadísticas",
+      "Dashboards",
+      "Control de inventarios",
+      "Logística y cadena de suministro",
+      "Control de calidad",
+      "Metodología 5S",
+      "Reducción de tiempos en procesos",
+      "Negociación con proveedores"
+    ],
+    "soft": [
+      "Liderazgo",
+      "Trabajo en equipo",
+      "Pensamiento crítico",
+      "Proactividad",
+      "Gestión del tiempo",
+      "Toma de decisiones",
+      "Adaptabilidad",
+      "Inteligencia emocional",
+      "Autogestión"
+    ]
+  }
+}
